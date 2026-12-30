@@ -15,7 +15,6 @@
     font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg);
     color: var(--ink);
-    scroll-behavior: smooth;
   }
 
   body {

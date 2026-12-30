@@ -17,26 +17,36 @@ export const ScrollMorphHero: React.FC = () => {
 
   useEffect(() => {
     let raf = 0;
-    const update = () => {
+    let current = 0;
+    let target = 0;
+
+    const readTarget = () => {
       const el = trackRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight);
-      const raw = clamp(-rect.top / totalScrollable, 0, 1);
-      setP(raw);
+      target = clamp(-rect.top / totalScrollable, 0, 1);
     };
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(update);
+
+    const loop = () => {
+      readTarget();
+      const diff = target - current;
+      if (Math.abs(diff) > 0.0004) {
+        current += diff * 0.14;
+        setP(current);
+      } else if (current !== target) {
+        current = target;
+        setP(current);
+      }
+      raf = requestAnimationFrame(loop);
     };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
+
+    readTarget();
+    current = target;
+    setP(current);
+    raf = requestAnimationFrame(loop);
+
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const tMorph = easeOutCubic(clamp(p / 0.58));

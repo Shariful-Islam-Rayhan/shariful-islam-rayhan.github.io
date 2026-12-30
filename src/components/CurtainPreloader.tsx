@@ -17,15 +17,15 @@ export const CurtainPreloader: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[500] bg-[#0b0b0c] flex flex-col justify-end px-6 sm:px-10 pb-8 sm:pb-12 select-none pointer-events-none"
+      className="fixed inset-0 z-[500] bg-[#0b0b0c] flex flex-col justify-end px-4 sm:px-8 pb-8 sm:pb-12 select-none pointer-events-none"
       style={{
         transform: lifted ? 'translateY(-100%)' : 'translateY(0%)',
         transition: 'transform 0.9s cubic-bezier(0.76, 0, 0.24, 1)',
       }}
       aria-hidden="true"
     >
-      <div className="font-display text-[13vw] sm:text-[10.5vw] uppercase text-[#202024] leading-[0.85] tracking-[-0.05em] truncate">
-        SHARIFUL RAYHAN
+      <div className="max-w-[1320px] mx-auto w-full font-display text-[7.4vw] xl:text-[102px] uppercase text-[#26262c] leading-[0.88] tracking-[-0.045em] whitespace-nowrap">
+        SHARIFUL ISLAM RAYHAN
       </div>
     </div>
   );

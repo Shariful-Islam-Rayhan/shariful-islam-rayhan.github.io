@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import Lenis from 'lenis';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -54,6 +55,43 @@ export function App() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [mobileMenu, setMobileMenu] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+
+  // Silky Awwwards-grade smooth scrolling via Lenis
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    // Smooth anchor navigation with Lenis
+    const onAnchorClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      const targetEl = document.querySelector(href);
+      if (targetEl) {
+        e.preventDefault();
+        lenis.scrollTo(targetEl as HTMLElement, { offset: -72, duration: 1.1 });
+      }
+    };
+
+    document.addEventListener('click', onAnchorClick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      document.removeEventListener('click', onAnchorClick);
+      lenis.destroy();
+    };
+  }, []);
 
   const visibleProjects =
     selectedCategory === 'All'
@@ -561,9 +599,9 @@ export function App() {
             </div>
           </div>
 
-          {/* Massive Dark Watermark matching Preloader Curtain */}
-          <div className="pt-8 font-display text-[11.5vw] uppercase text-[#1c1c20] leading-[0.85] tracking-[-0.05em] select-none truncate">
-            SHARIFUL RAYHAN
+          {/* Full Name Editorial Watermark (fits edge-to-edge cleanly, no truncation) */}
+          <div className="pt-8 font-display text-[7.2vw] xl:text-[98px] uppercase text-[#2c2c33] leading-[0.88] tracking-[-0.045em] select-none whitespace-nowrap">
+            SHARIFUL ISLAM RAYHAN
           </div>
         </div>
       </footer>
