@@ -599,9 +599,22 @@ export function App() {
             </div>
           </div>
 
-          {/* Full Name Editorial Watermark (fits edge-to-edge cleanly, no truncation) */}
-          <div className="pt-8 font-display text-[7.2vw] xl:text-[98px] uppercase text-[#2c2c33] leading-[0.88] tracking-[-0.045em] select-none whitespace-nowrap">
-            SHARIFUL ISLAM RAYHAN
+          {/* Full Name Editorial Watermark (SVG auto-scales edge-to-edge with zero clipping) */}
+          <div className="pt-8 select-none">
+            <svg viewBox="0 0 1340 116" className="w-full h-auto block" role="img" aria-label="Shariful Islam Rayhan">
+              <text
+                x="670"
+                y="95"
+                textAnchor="middle"
+                fill="#2c2c33"
+                fontFamily="Archivo, sans-serif"
+                fontWeight="900"
+                fontSize="94"
+                letterSpacing="-3"
+              >
+                SHARIFUL ISLAM RAYHAN
+              </text>
+            </svg>
           </div>
         </div>
       </footer>
