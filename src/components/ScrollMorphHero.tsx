@@ -64,15 +64,15 @@ export const ScrollMorphHero: React.FC = () => {
 
   const heroIntroOpacity = clamp(1 - p * 3.4);
 
-  // Mobile-safe responsive headline sizing (zero horizontal overflow at 360px/390px!)
+  // Mobile-safe responsive headline sizing (zero horizontal overflow even at 360px!)
   const headlineSize = isMobile
-    ? `${1.65 + (1 - tMorph) * 1.45}rem` // 3.1rem (50px) -> 1.65rem (26px) on phone
+    ? `${1.5 + (1 - tMorph) * 1.15}rem` // 2.65rem (42px) -> 1.5rem (24px) on phone
     : `clamp(${2.4 + (1 - tMorph) * 1.9}rem, ${4.4 + (1 - tMorph) * 7.8}vw, ${
         4.3 + (1 - tMorph) * 6.0
       }rem)`;
 
-  const indentPct = isMobile ? (1 - tMorph) * 10 : (1 - tMorph) * 18;
-  const eyesScale = isMobile ? 0.42 + (1 - tMorph) * 0.26 : 0.58 + (1 - tMorph) * 0.48;
+  const indentPct = isMobile ? (1 - tMorph) * 7 : (1 - tMorph) * 18;
+  const eyesScale = isMobile ? 0.38 + (1 - tMorph) * 0.2 : 0.58 + (1 - tMorph) * 0.48;
 
   return (
     <section
@@ -80,8 +80,8 @@ export const ScrollMorphHero: React.FC = () => {
       ref={trackRef}
       className="relative h-[195vh] sm:h-[230vh] bg-[#f4f2ed]"
     >
-      {/* Sticky full-viewport stage */}
-      <div className="sticky top-[57px] sm:top-[64px] h-[calc(100svh-57px)] sm:h-[calc(100svh-64px)] overflow-hidden flex flex-col justify-between px-3 sm:px-6 lg:px-8 py-2.5 sm:py-4">
+      {/* Sticky full-viewport stage (accounts for top bar at scrollY=0 on mobile) */}
+      <div className="sticky top-[57px] sm:top-[64px] h-[calc(100svh-86px)] sm:h-[calc(100svh-64px)] overflow-hidden flex flex-col justify-between px-3 sm:px-6 lg:px-8 py-2 sm:py-4">
         <div className="w-full max-w-[1680px] mx-auto flex-1 flex flex-col justify-between relative min-h-0">
           {/* STAGE 0 TOP KICKER */}
           <div
@@ -305,8 +305,8 @@ export const ScrollMorphHero: React.FC = () => {
               <h2 className="font-display text-lg sm:text-4xl uppercase text-[#0b0b0c] tracking-tight leading-tight">
                 BUILT PROPERLY. ENGINEERED TO SCALE.
               </h2>
-              <p className="text-[11px] sm:text-sm text-[#66635c] mt-0.5 line-clamp-1 sm:line-clamp-none">
-                Full-Stack Web, Cisco &amp; MikroTik Networking in Dubai — from AED 2,000.
+              <p className="text-[11px] sm:text-sm text-[#66635c] mt-0.5 leading-snug">
+                Full-Stack Web &amp; Enterprise Networking in Dubai — from AED 2,000.
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -331,7 +331,7 @@ export const ScrollMorphHero: React.FC = () => {
           {/* STAGE 0 BOTTOM-RIGHT "| SCROLL" INDICATOR */}
           <div
             style={{ opacity: heroIntroOpacity }}
-            className="absolute bottom-2 right-1 sm:right-2 flex items-center gap-2 pointer-events-none"
+            className="absolute bottom-4 right-1 sm:bottom-2 sm:right-2 flex items-center gap-2 pointer-events-none"
           >
             <span className="w-[1px] h-6 sm:h-7 bg-[#0b0b0c]/50" />
             <span className="font-mono-meta text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#0b0b0c]/70">
