@@ -58,16 +58,16 @@ export const ScrollMorphHero: React.FC = () => {
 
   return (
     <section id="home" ref={trackRef} className="relative h-[230vh] bg-[#f4f2ed]">
-      {/* Sticky viewport stage */}
-      <div className="sticky top-[68px] sm:top-[76px] h-[calc(100svh-68px)] sm:h-[calc(100svh-76px)] overflow-hidden flex flex-col justify-between px-4 sm:px-8 lg:px-12 py-4 sm:py-6">
-        <div className="max-w-[1320px] mx-auto w-full flex-1 flex flex-col justify-center relative">
-          {/* STAGE 0 TOP KICKER (fades out as scroll starts) */}
+      {/* Sticky full-viewport stage */}
+      <div className="sticky top-[62px] sm:top-[68px] h-[calc(100svh-62px)] sm:h-[calc(100svh-68px)] overflow-hidden flex flex-col justify-between px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
+        <div className="w-full max-w-[1680px] mx-auto flex-1 flex flex-col justify-between relative min-h-0">
+          {/* STAGE 0 TOP KICKER */}
           <div
             style={{
               opacity: heroIntroOpacity,
               transform: `translateY(${-p * 30}px)`,
             }}
-            className="absolute top-2 sm:top-4 left-0 flex items-center gap-2.5 pointer-events-none z-20"
+            className="absolute top-3 sm:top-5 left-2 flex items-center gap-2.5 pointer-events-none z-20"
           >
             <span className="inline-flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-[#ec008c]" />
@@ -79,23 +79,23 @@ export const ScrollMorphHero: React.FC = () => {
             </span>
           </div>
 
-          {/* MORPHING BROWSER MOCKUP FRAME */}
+          {/* FULL-WINDOW MORPHING BROWSER MOCKUP FRAME */}
           <div
-            className="relative w-full transition-colors"
+            className="relative w-full flex-1 flex flex-col min-h-0 transition-colors"
             style={{
               border: `1.5px solid rgba(11, 11, 12, ${tFrame * 0.85})`,
               backgroundColor: `rgba(244, 242, 237, ${tFrame})`,
-              borderRadius: `${tFrame * 4}px`,
+              borderRadius: `${tFrame * 6}px`,
             }}
           >
-            {/* Browser Top Chrome Bar (○ ○ ○ shariful-islam-rayhan.github.io) */}
+            {/* Browser Top Chrome Bar */}
             <div
               style={{
                 opacity: tFrame,
-                maxHeight: `${tFrame * 40}px`,
+                maxHeight: `${tFrame * 44}px`,
                 overflow: 'hidden',
               }}
-              className="flex items-center gap-3 px-4 border-b border-[#0b0b0c]/80 font-mono-meta text-[11px] text-[#66635c]"
+              className="flex items-center gap-3 px-4 sm:px-6 border-b border-[#0b0b0c]/80 font-mono-meta text-xs text-[#66635c] shrink-0"
             >
               <div className="flex items-center gap-1.5 py-2.5">
                 <span className="w-2.5 h-2.5 rounded-full border border-[#0b0b0c]/60" />
@@ -105,11 +105,11 @@ export const ScrollMorphHero: React.FC = () => {
               <span className="truncate">shariful-islam-rayhan.github.io</span>
             </div>
 
-            {/* Inside Browser Content */}
+            {/* Inside Browser Content (fills full height cleanly!) */}
             <div
-              className="relative"
+              className="relative flex-1 flex flex-col justify-between min-h-0"
               style={{
-                padding: `${12 + tFrame * 14}px ${8 + tFrame * 18}px`,
+                padding: `${14 + tFrame * 14}px ${12 + tFrame * 22}px`,
               }}
             >
               {/* Mockup Sub-Navbar inside browser */}
@@ -119,33 +119,28 @@ export const ScrollMorphHero: React.FC = () => {
                   maxHeight: `${tUi * 36}px`,
                   overflow: 'hidden',
                 }}
-                className="flex items-center justify-between mb-3"
+                className="flex items-center justify-between shrink-0"
               >
-                <span className="font-display text-xs sm:text-sm uppercase tracking-tight">
-                  SHARIFUL RAYHAN
+                <span className="font-display text-sm sm:text-base uppercase tracking-tight">
+                  SHARIFUL ISLAM RAYHAN
                 </span>
-                <div className="flex items-center gap-2">
-                  <span className="hidden sm:block w-8 h-1.5 rounded-full bg-[#0b0b0c]/20" />
-                  <span className="hidden sm:block w-8 h-1.5 rounded-full bg-[#0b0b0c]/20" />
-                  <span className="w-12 sm:w-14 h-4 rounded-full bg-[#ec008c]" />
+                <div className="flex items-center gap-2.5">
+                  <span className="hidden sm:block w-10 h-2 rounded-full bg-[#0b0b0c]/20" />
+                  <span className="hidden sm:block w-10 h-2 rounded-full bg-[#0b0b0c]/20" />
+                  <span className="w-14 sm:w-16 h-5 rounded-full bg-[#ec008c]" />
                 </div>
               </div>
 
-              {/* Hero Grid: Left Morphing Headline + Right Pink Striped Visual Card */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center relative">
-                {/* LEFT: GIANT HEADLINE THAT SHRINKS SMOOTHLY INTO BROWSER */}
-                <div
-                  className="lg:col-span-6 relative z-20 origin-top-left"
-                  style={{
-                    transform: `translate3d(0, ${tMorph * 4}px, 0)`,
-                  }}
-                >
+              {/* Center Hero Grid: Left Morphing Headline + Right Large Pink Striped Panel */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center my-auto relative py-2">
+                {/* LEFT: GIANT HEADLINE */}
+                <div className="lg:col-span-6 relative z-20 origin-top-left">
                   <h1
                     className="font-display uppercase text-[#0b0b0c] select-none transition-none"
                     style={{
-                      fontSize: `clamp(${2.1 + (1 - tMorph) * 1.8}rem, ${
-                        3.4 + (1 - tMorph) * 8.2
-                      }vw, ${3.3 + (1 - tMorph) * 6.4}rem)`,
+                      fontSize: `clamp(${2.4 + (1 - tMorph) * 1.9}rem, ${
+                        4.4 + (1 - tMorph) * 7.8
+                      }vw, ${4.3 + (1 - tMorph) * 6.0}rem)`,
                       lineHeight: 0.9,
                     }}
                   >
@@ -163,7 +158,7 @@ export const ScrollMorphHero: React.FC = () => {
                       <span
                         className="inline-block origin-bottom-left"
                         style={{
-                          transform: `scale(${0.48 + (1 - tMorph) * 0.58})`,
+                          transform: `scale(${0.58 + (1 - tMorph) * 0.48})`,
                         }}
                       >
                         <GremlinEyes size="lg" />
@@ -171,33 +166,33 @@ export const ScrollMorphHero: React.FC = () => {
                     </span>
                   </h1>
 
-                  {/* Skeleton Copy Bars + Black CTA inside browser (appears on scroll) */}
+                  {/* Skeleton Copy Bars + Black CTA */}
                   <div
                     style={{
                       opacity: tUi,
-                      maxHeight: `${tUi * 96}px`,
+                      maxHeight: `${tUi * 120}px`,
                       overflow: 'hidden',
-                      transform: `translateY(${(1 - tUi) * 14}px)`,
+                      transform: `translateY(${(1 - tUi) * 16}px)`,
                     }}
-                    className="mt-4 space-y-2.5"
+                    className="mt-5 sm:mt-6 space-y-3"
                   >
-                    <div className="h-2 w-4/5 max-w-[260px] rounded-full bg-[#0b0b0c]/20" />
-                    <div className="h-2 w-3/5 max-w-[200px] rounded-full bg-[#0b0b0c]/15" />
-                    <div className="pt-1.5">
+                    <div className="h-2.5 w-4/5 max-w-[340px] rounded-full bg-[#0b0b0c]/20" />
+                    <div className="h-2.5 w-3/5 max-w-[260px] rounded-full bg-[#0b0b0c]/15" />
+                    <div className="pt-2">
                       <a
                         href={PERSONAL_INFO.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#0b0b0c] text-white text-xs font-bold hover:bg-[#ec008c] transition-colors"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0b0b0c] text-white text-xs sm:text-sm font-bold hover:bg-[#ec008c] transition-colors"
                       >
                         <span>Start a Project</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-4 h-4" />
                       </a>
                     </div>
                   </div>
                 </div>
 
-                {/* RIGHT: VIBRANT HOT PINK DIAGONAL-STRIPED VISUAL PANEL */}
+                {/* RIGHT: TALL FULL-PROPORTION HOT PINK DIAGONAL-STRIPED PANEL */}
                 <div
                   className="lg:col-span-6"
                   style={{
@@ -206,33 +201,33 @@ export const ScrollMorphHero: React.FC = () => {
                     pointerEvents: tUi > 0.4 ? 'auto' : 'none',
                   }}
                 >
-                  <div className="pink-stripes rounded-xl p-4 sm:p-5 h-[155px] sm:h-[210px] lg:h-[235px] flex items-end justify-between relative overflow-hidden shadow-md">
-                    <div className="relative z-10 text-white">
-                      <div className="font-mono-meta text-[10px] uppercase tracking-[0.14em] opacity-90">
+                  <div className="pink-stripes rounded-2xl p-5 sm:p-7 h-[180px] sm:h-[260px] lg:h-[340px] xl:h-[390px] flex items-end justify-between relative overflow-hidden shadow-lg">
+                    <div className="relative z-10 text-white max-w-[56%]">
+                      <div className="font-mono-meta text-[10px] sm:text-xs uppercase tracking-[0.14em] opacity-90">
                         ICT INTERNATIONAL LLC &bull; DUBAI
                       </div>
-                      <div className="font-display text-xl sm:text-2xl uppercase mt-1 leading-tight">
+                      <div className="font-display text-2xl sm:text-3xl xl:text-4xl uppercase mt-1.5 leading-tight">
                         FULL-STACK &amp;<br />NETWORK ARCHITECT
                       </div>
                     </div>
                     <img
                       src="/Rayhan.jpg"
                       alt="Shariful Islam Rayhan"
-                      className="h-[92%] w-auto max-w-[44%] object-cover object-top rounded-lg border-2 border-white/80 shadow-lg relative z-10"
+                      className="h-[92%] w-auto max-w-[42%] object-cover object-top rounded-xl border-2 border-white/85 shadow-xl relative z-10"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* BOTTOM 3 CMY TOP-BORDERED CARDS INSIDE BROWSER (exact f_09 / f_13) */}
+              {/* BOTTOM 3 TALL CMY TOP-BORDERED CARDS INSIDE BROWSER */}
               <div
                 style={{
                   opacity: tUi,
-                  maxHeight: `${tUi * 130}px`,
+                  maxHeight: `${tUi * 165}px`,
                   overflow: 'hidden',
                   transform: `translateY(${(1 - tUi) * 18}px)`,
                 }}
-                className="grid grid-cols-3 gap-2.5 sm:gap-4 mt-4 sm:mt-5"
+                className="grid grid-cols-3 gap-3 sm:gap-5 shrink-0"
               >
                 {[
                   {
@@ -253,12 +248,12 @@ export const ScrollMorphHero: React.FC = () => {
                 ].map((card) => (
                   <div
                     key={card.label}
-                    className={`rounded-lg bg-[#e9e6de] border border-[#0b0b0c]/15 border-t-[4px] ${card.border} px-3 py-2.5 sm:px-4 sm:py-3.5`}
+                    className={`rounded-xl bg-[#e9e6de] border border-[#0b0b0c]/15 border-t-[5px] ${card.border} px-4 py-4 sm:px-6 sm:py-6 lg:py-7`}
                   >
-                    <div className="font-display text-base sm:text-xl text-[#0b0b0c]">
+                    <div className="font-display text-xl sm:text-3xl text-[#0b0b0c]">
                       {card.value}
                     </div>
-                    <div className="font-mono-meta text-[9px] sm:text-[11px] text-[#66635c] truncate mt-0.5">
+                    <div className="font-mono-meta text-[10px] sm:text-xs text-[#66635c] truncate mt-1">
                       {card.label}
                     </div>
                   </div>
@@ -267,20 +262,20 @@ export const ScrollMorphHero: React.FC = () => {
             </div>
           </div>
 
-          {/* BOTTOM TAGLINE REVEAL UNDER BROWSER (exact f_13 BUILT PROPERLY. PRICED FAIRLY.) */}
+          {/* BOTTOM TAGLINE REVEAL UNDER FULL-WINDOW BROWSER */}
           <div
             style={{
               opacity: tBottom,
-              transform: `translateY(${(1 - tBottom) * 20}px)`,
+              transform: `translateY(${(1 - tBottom) * 16}px)`,
               pointerEvents: tBottom > 0.3 ? 'auto' : 'none',
             }}
-            className="mt-4 sm:mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="pt-3 sm:pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0"
           >
             <div>
               <h2 className="font-display text-2xl sm:text-4xl uppercase text-[#0b0b0c] tracking-tight">
                 BUILT PROPERLY. ENGINEERED TO SCALE.
               </h2>
-              <p className="text-xs sm:text-sm text-[#66635c] mt-1">
+              <p className="text-xs sm:text-sm text-[#66635c] mt-0.5">
                 Full-Stack Web, Cisco &amp; MikroTik Networking &amp; IT Operations in Dubai — from AED 2,000.
               </p>
             </div>
@@ -306,7 +301,7 @@ export const ScrollMorphHero: React.FC = () => {
           {/* STAGE 0 BOTTOM-RIGHT "| SCROLL" INDICATOR */}
           <div
             style={{ opacity: heroIntroOpacity }}
-            className="absolute bottom-2 right-0 flex items-center gap-2.5 pointer-events-none"
+            className="absolute bottom-3 right-2 flex items-center gap-2.5 pointer-events-none"
           >
             <span className="w-[1px] h-7 bg-[#0b0b0c]/50" />
             <span className="font-mono-meta text-[10px] uppercase tracking-[0.16em] text-[#0b0b0c]/70">
