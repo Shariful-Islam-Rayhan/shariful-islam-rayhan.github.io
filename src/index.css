@@ -1,115 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  --black: #050505;
-  --ink: #11100f;
-  --ivory: #f1eee6;
-  --muted-dark: #aaa79f;
-  --muted-light: #66625b;
-  --signal: #ff3b12;
-  --ease-physical: cubic-bezier(0.16, 1, 0.3, 1);
+  --bg: #f4f2ed;
+  --surface: #e9e6de;
+  --ink: #0b0b0c;
+  --muted: #66635c;
+  --pink: #ec008c;
+  --yellow: #f5d800;
+  --cyan: #2bb6e8;
 }
 
 @layer base {
   html {
-    font-family: 'Archivo', 'Arial Narrow', Arial, sans-serif;
-    background-color: var(--black);
-    color: var(--ivory);
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--black);
-    color: var(--ivory);
+    background-color: var(--bg);
+    color: var(--ink);
   }
 
   ::selection {
-    background-color: var(--signal);
+    background-color: var(--pink);
     color: #ffffff;
   }
 }
 
 .font-display {
-  font-family: 'Archivo', 'Arial Narrow', Arial, sans-serif;
-  font-variation-settings: 'wdth' 100, 'wght' 850;
-  letter-spacing: -0.055em;
-  line-height: 0.87;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
 }
 
 .font-mono-meta {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
-/* Preloader cursive signature draw */
-@keyframes drawSignature {
-  0% {
-    stroke-dashoffset: 2600;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
+/* Hot pink diagonal stripe hero visual card (exact mediagremlin.com texture) */
+.pink-stripes {
+  background-color: #ec008c;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.14) 0px,
+    rgba(255, 255, 255, 0.14) 2px,
+    transparent 2px,
+    transparent 22px
+  );
 }
 
-.animate-signature {
-  stroke-dasharray: 2600;
-  stroke-dashoffset: 2600;
-  animation: drawSignature 1.55s var(--ease-physical) forwards;
-}
-
-/* Hero initial thread draw */
-@keyframes drawHeroThread {
-  0% {
-    stroke-dashoffset: 3200;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-hero-thread {
-  stroke-dasharray: 3200;
-  stroke-dashoffset: 3200;
-  animation: drawHeroThread 1.8s var(--ease-physical) 1.65s forwards;
-}
-
-/* Blur-to-sharp reveal (matching dakshgajjar.com) */
-.blur-reveal {
-  opacity: 0;
-  filter: blur(10px);
-  transform: translateY(20px);
-  transition:
-    opacity 0.76s var(--ease-physical),
-    filter 0.76s var(--ease-physical),
-    transform 0.76s var(--ease-physical);
-}
-
-.blur-reveal.is-visible {
-  opacity: 1;
-  filter: blur(0px);
-  transform: translateY(0px);
-}
-
-/* Ambient float */
-@keyframes worldBreathe {
+/* Playful bouncing CMY eye-ball creatures */
+@keyframes bounceDot1 {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0px) scale(1, 1);
   }
-  50% {
-    transform: translateY(-5px);
+  35% {
+    transform: translateY(-22px) scale(0.95, 1.07);
+  }
+  55% {
+    transform: translateY(0px) scale(1.12, 0.88);
+  }
+  70% {
+    transform: translateY(-6px) scale(0.98, 1.03);
   }
 }
 
-.world-breathe {
-  animation: worldBreathe 5.5s ease-in-out infinite;
+@keyframes bounceDot2 {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-28px) scale(0.93, 1.08);
+  }
+  62% {
+    transform: translateY(0px) scale(1.14, 0.86);
+  }
+  76% {
+    transform: translateY(-8px) scale(0.98, 1.03);
+  }
 }
 
-/* Hide default cursor on desktop when custom cursor active */
-@media (hover: hover) and (pointer: fine) {
-  .has-custom-cursor,
-  .has-custom-cursor a,
-  .has-custom-cursor button {
-    cursor: none !important;
+@keyframes bounceDot3 {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
   }
+  30% {
+    transform: translateY(-18px) scale(0.96, 1.06);
+  }
+  52% {
+    transform: translateY(0px) scale(1.1, 0.9);
+  }
+  68% {
+    transform: translateY(-5px) scale(0.99, 1.02);
+  }
+}
+
+.dot-bounce-1 {
+  animation: bounceDot1 2.4s cubic-bezier(0.36, 0, 0.66, 1) infinite;
+}
+
+.dot-bounce-2 {
+  animation: bounceDot2 2.7s cubic-bezier(0.36, 0, 0.66, 1) 0.35s infinite;
+}
+
+.dot-bounce-3 {
+  animation: bounceDot3 2.5s cubic-bezier(0.36, 0, 0.66, 1) 0.7s infinite;
 }
 
 @media print {
