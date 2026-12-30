@@ -84,16 +84,16 @@ export function App() {
         data-theme-section="dark"
         className="relative min-h-[100svh] bg-[#050505] text-[#f1eee6] px-5 sm:px-10 pt-28 pb-10 flex flex-col justify-between"
       >
-        <div className="max-w-6xl mx-auto w-full my-auto pt-6">
+        <div className="max-w-6xl mx-auto w-full my-auto pt-6 relative z-20">
           <div className="font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#ff3b12] mb-5">
             SHARIFUL ISLAM RAYHAN // DUBAI, UAE
           </div>
-          <h1 className="font-display text-[13vw] sm:text-[10.5vw] lg:text-[124px] uppercase tracking-[-0.045em] leading-[0.92]">
+          <h1 className="font-display text-[13vw] sm:text-[10.5vw] lg:text-[124px] uppercase tracking-[-0.045em] leading-[0.9]">
             I ARCHITECT
             <br />
-            SYSTEMS THAT
+            <span className="inline-block pl-[6vw] sm:pl-[5vw]">SYSTEMS</span>
             <br />
-            SCALE<span className="text-[#ff3b12]">.</span>
+            THAT SCALE<span className="text-[#ff3b12]">.</span>
           </h1>
         </div>
 
@@ -421,111 +421,108 @@ export function App() {
       <footer
         id="contact"
         data-theme-section="dark"
-        className="relative bg-[#050505] text-[#f1eee6] py-24 sm:py-32 px-5 sm:px-10 border-t border-[#f1eee6]/15"
+        className="relative min-h-[100svh] bg-[#050505] text-[#f1eee6] pt-24 pb-10 px-5 sm:px-10 border-t border-[#f1eee6]/15 flex flex-col justify-between"
       >
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Finale Copy & Links */}
-          <div className="lg:col-span-7 space-y-6">
-            <h2 className="font-display text-[11vw] sm:text-[7vw] lg:text-[84px] uppercase leading-[0.94]">
-              HAVE A PROBLEM WORTH UNTANGLING<span className="text-[#ff3b12]">?</span>
+        <div className="max-w-6xl mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-20">
+          {/* Left Finale Copy (exact dakshgajjar.com staggered poster typography) */}
+          <div className="lg:col-span-7 space-y-8">
+            <h2 className="font-display text-[11.5vw] sm:text-[7.2vw] lg:text-[88px] uppercase leading-[0.9]">
+              HAVE A
+              <br />
+              <span className="inline-block pl-6 sm:pl-10">PROBLEM</span>
+              <br />
+              WORTH
+              <br />
+              UNTANGLING?
             </h2>
 
-            <button
-              type="button"
-              onClick={triggerUntangle}
-              data-cursor="TALK"
-              className="inline-flex items-center gap-2 font-display text-3xl sm:text-5xl uppercase text-[#ff3b12] hover:underline underline-offset-8 cursor-pointer"
-            >
-              <span>LET&apos;S TALK.</span>
-              <ArrowUpRight className="w-8 h-8" />
-            </button>
-
-            <div className="pt-4 font-mono-meta text-xs text-[#aaa79f] space-y-1.5">
-              <div>
-                EMAIL:{' '}
-                <a href={`mailto:${PERSONAL_INFO.email}`} className="text-[#f1eee6] hover:text-[#ff3b12]">
-                  {PERSONAL_INFO.email}
-                </a>
-              </div>
-              <div>
-                WHATSAPP:{' '}
-                <a
-                  href={PERSONAL_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#f1eee6] hover:text-[#ff3b12]"
-                >
-                  {PERSONAL_INFO.whatsappNumber}
-                </a>
-              </div>
-            </div>
-
-            {/* All 11 Verified Social Links */}
-            <div className="flex flex-wrap gap-2 pt-2 font-mono-meta text-[11px] uppercase">
-              {SOCIAL_LINKS.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.url}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  data-cursor="OPEN"
-                  className="px-2.5 py-1 border border-[#f1eee6]/20 text-[#aaa79f] hover:border-[#ff3b12] hover:text-[#ff3b12] transition-colors"
-                >
-                  {s.name}
-                </a>
-              ))}
+            <div>
+              <button
+                type="button"
+                onClick={triggerUntangle}
+                data-cursor="TALK"
+                className="inline-flex items-center gap-2 font-display text-3xl sm:text-4xl uppercase text-[#f1eee6] border-b-2 border-[#f1eee6] pb-1.5 hover:text-[#ff3b12] hover:border-[#ff3b12] transition-colors cursor-pointer"
+              >
+                <span>LET&apos;S TALK.</span>
+                <ArrowUpRight className="w-7 h-7" />
+              </button>
             </div>
           </div>
 
-          {/* Right Tangled Knot & Pull Handle */}
+          {/* Right Tangled Knot & Open Circle Handle */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <svg
-              viewBox="0 0 320 260"
-              className={`w-full max-w-[300px] h-auto transition-transform duration-700 ${
-                untangling ? 'scale-x-125 scale-y-50 opacity-40' : 'knot-pulse'
-              }`}
-              fill="none"
-            >
-              <path
-                d="M 40 130 C 90 30, 230 230, 270 110 C 300 20, 70 30, 90 150 C 110 250, 250 190, 210 80 C 180 10, 60 110, 140 190 C 200 245, 285 155, 260 130"
-                stroke="#ff3b12"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 65 95 C 145 220, 240 40, 155 55 C 75 70, 125 225, 235 165"
-                stroke="#ff3b12"
-                strokeWidth="1.5"
-                opacity="0.7"
-                strokeLinecap="round"
-              />
-            </svg>
-
             <button
               type="button"
               onClick={triggerUntangle}
               data-cursor="UNTANGLE"
-              className="mt-4 inline-flex items-center gap-3 px-5 py-2.5 border border-[#ff3b12] text-[#f1eee6] font-mono-meta text-xs uppercase tracking-[0.14em] hover:bg-[#ff3b12] hover:text-white transition-colors cursor-pointer"
+              className="group flex flex-col items-center cursor-pointer focus:outline-none"
+              aria-label="Pull to untangle contact dialog"
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff3b12] border border-white/60" />
-              <span>{untangling ? 'UNTANGLING...' : 'PULL TO UNTANGLE'}</span>
+              <svg
+                viewBox="0 0 360 360"
+                className={`w-full max-w-[340px] h-auto transition-transform duration-700 ${
+                  untangling ? 'scale-x-125 scale-y-50 opacity-40' : 'knot-pulse'
+                }`}
+                fill="none"
+              >
+                <path
+                  d="M 80 10 C 180 40, 320 65, 315 155 C 310 245, 70 255, 65 155 C 60 55, 250 30, 270 140 C 290 250, 120 315, 105 205 C 90 95, 285 95, 295 215 C 302 295, 165 305, 195 260 C 215 230, 225 305, 225 338"
+                  stroke="#ff3b12"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                />
+                <circle
+                  cx="225"
+                  cy="346"
+                  r="6"
+                  stroke="#ff3b12"
+                  strokeWidth="2"
+                  fill="#050505"
+                  className="group-hover:fill-[#ff3b12] transition-colors"
+                />
+              </svg>
+              <span className="font-mono-meta text-[10px] uppercase tracking-[0.16em] text-[#aaa79f] group-hover:text-[#ff3b12] transition-colors mt-1">
+                {untangling ? 'UNTANGLING...' : 'PULL TO UNTANGLE'}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Bottom Strip */}
-        <div className="max-w-6xl mx-auto mt-16 pt-6 border-t border-[#f1eee6]/15 flex flex-wrap items-center justify-between gap-4 font-mono-meta text-[11px] uppercase tracking-[0.1em] text-[#aaa79f]">
-          <span>
-            &copy; {new Date().getFullYear()} {PERSONAL_INFO.name} &bull; ICT INTERNATIONAL LLC
-          </span>
+        {/* Bottom Strip: BACK TO TOP + Verified Social Links */}
+        <div className="max-w-6xl mx-auto w-full pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-meta text-[10px] uppercase tracking-[0.12em] text-[#aaa79f] relative z-20">
           <a
             href="#top"
             data-cursor="TOP"
-            className="inline-flex items-center gap-1.5 text-[#f1eee6] hover:text-[#ff3b12] transition-colors"
+            className="inline-flex items-center gap-2 text-[#f1eee6] hover:text-[#ff3b12] transition-colors w-fit"
           >
             <span>BACK TO TOP</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </a>
+
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+            <a href={`mailto:${PERSONAL_INFO.email}`} className="hover:text-[#ff3b12] transition-colors">
+              EMAIL
+            </a>
+            <a
+              href={PERSONAL_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#ff3b12] transition-colors"
+            >
+              WHATSAPP
+            </a>
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.name}
+                href={s.url}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="hover:text-[#ff3b12] transition-colors"
+              >
+                {s.name}
+              </a>
+            ))}
+          </div>
         </div>
       </footer>
 

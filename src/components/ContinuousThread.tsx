@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 export const ContinuousThread: React.FC = () => {
   const pathRef = useRef<SVGPathElement>(null);
   const [pathLength, setPathLength] = useState(1);
-  const [progress, setProgress] = useState(0.06);
+  const [progress, setProgress] = useState(0.05);
 
   useEffect(() => {
     const el = pathRef.current;
@@ -17,8 +17,8 @@ export const ContinuousThread: React.FC = () => {
         document.documentElement.scrollHeight - window.innerHeight
       );
       const raw = window.scrollY / maxScroll;
-      // Keep hero start visible immediately (min 6%), then draw cleanly to 100%
-      setProgress(Math.min(1, Math.max(0.06, 0.06 + raw * 0.94)));
+      // Draw cleanly from top of hero down to the contact knot as the page scrolls
+      setProgress(Math.min(1, Math.max(0.045, 0.045 + raw * 0.955)));
     };
 
     onScroll();
@@ -34,32 +34,35 @@ export const ContinuousThread: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 pointer-events-none z-[15] overflow-hidden"
+      className="absolute inset-0 w-full h-full pointer-events-none z-[12] overflow-hidden"
       aria-hidden="true"
     >
       <svg
-        viewBox="0 0 1440 1000"
+        viewBox="0 0 1440 9000"
         preserveAspectRatio="none"
-        className="w-full h-full opacity-80"
+        className="w-full h-full"
         fill="none"
       >
-        {/* Subtle faint guide track */}
-        <path
-          d="M 118 0 C 90 130, 320 185, 720 265 C 1180 355, 1340 440, 720 535 C 140 625, 190 735, 740 835 C 1180 915, 1080 970, 920 1000"
-          stroke="rgba(255, 59, 18, 0.14)"
-          strokeWidth="1.25"
-        />
-        {/* Live scroll-drawn vermilion thread */}
+        {/* Document-spanning unbroken vermilion thread crossing every dark/light boundary */}
         <path
           ref={pathRef}
-          d="M 118 0 C 90 130, 320 185, 720 265 C 1180 355, 1340 440, 720 535 C 140 625, 190 735, 740 835 C 1180 915, 1080 970, 920 1000"
+          d="M 110 110
+             C 60 340, 420 420, 720 680
+             C 1180 1050, 1290 1240, 720 1540
+             C 180 1820, 190 2250, 720 2600
+             C 1240 2940, 1280 3400, 680 3750
+             C 140 4080, 210 4560, 760 4920
+             C 1260 5260, 1220 5720, 640 6100
+             C 160 6440, 240 6920, 780 7320
+             C 1220 7650, 1180 8060, 960 8480
+             C 880 8640, 960 8820, 1020 8960"
           stroke="#ff3b12"
-          strokeWidth="1.8"
+          strokeWidth="1.9"
           strokeLinecap="round"
           style={{
             strokeDasharray: pathLength,
             strokeDashoffset: dashOffset,
-            transition: 'stroke-dashoffset 60ms linear',
+            transition: 'stroke-dashoffset 70ms linear',
           }}
         />
       </svg>
