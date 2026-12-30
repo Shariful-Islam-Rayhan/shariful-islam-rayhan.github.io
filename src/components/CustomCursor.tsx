@@ -1,81 +1,67 @@
 import React, { useEffect, useState } from 'react';
 
 export const CustomCursor: React.FC = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isClicking, setIsClicking] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+  const [pos, setPos] = useState({ x: -100, y: -100 });
+  const [label, setLabel] = useState<string>('');
+  const [pressed, setPressed] = useState(false);
 
   useEffect(() => {
-    // Only enable custom cursor on fine pointer devices (desktop/mouse)
-    const isPointerFine = window.matchMedia('(pointer: fine)').matches;
-    if (!isPointerFine) return;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isFinePointer || reducedMotion) return;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+    setEnabled(true);
+    document.documentElement.classList.add('has-custom-cursor');
 
-      // Check if hovering over clickable or interactive elements
+    const onMove = (e: MouseEvent) => {
+      setPos({ x: e.clientX, y: e.clientY });
       const target = e.target as HTMLElement | null;
-      if (target) {
-        const isClickable = Boolean(
-          target.closest('a') ||
-          target.closest('button') ||
-          target.closest('input') ||
-          target.closest('textarea') ||
-          target.closest('[role="button"]') ||
-          target.closest('.interactive-card')
-        );
-        setIsHovered(isClickable);
-      }
+      const tagged = target?.closest<HTMLElement>('[data-cursor]');
+      setLabel(tagged?.getAttribute('data-cursor') || '');
     };
 
-    const handleMouseDown = () => setIsClicking(true);
-    const handleMouseUp = () => setIsClicking(false);
-    const handleMouseLeave = () => setIsVisible(false);
+    const onDown = () => setPressed(true);
+    const onUp = () => setPressed(false);
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
-    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('mousedown', onDown);
+    window.addEventListener('mouseup', onUp);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mousedown', handleMouseDown);
-      window.removeEventListener('mouseup', handleMouseUp);
-      document.removeEventListener('mouseleave', handleMouseLeave);
+      document.documentElement.classList.remove('has-custom-cursor');
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mousedown', onDown);
+      window.removeEventListener('mouseup', onUp);
     };
-  }, [isVisible]);
+  }, []);
 
-  if (!isVisible) return null;
+  if (!enabled) return null;
+
+  const hasLabel = label.length > 0;
+  const size = hasLabel ? 74 : 28;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden no-print">
-      {/* Outer Follower Ring */}
-      <div
-        className="fixed rounded-full border border-[#8F1265]/70 transition-transform duration-150 ease-out will-change-transform"
-        style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          width: isHovered ? '44px' : '24px',
-          height: isHovered ? '44px' : '24px',
-          transform: `translate(-50%, -50%) scale(${isClicking ? 0.85 : 1})`,
-          backgroundColor: isHovered ? 'rgba(143, 18, 101, 0.12)' : 'transparent',
-          boxShadow: isHovered ? '0 0 20px rgba(143, 18, 101, 0.4)' : 'none',
-        }}
-      />
-      {/* Inner Core Dot */}
-      <div
-        className="fixed rounded-full bg-[#8F1265] transition-all duration-75 will-change-transform"
-        style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          width: isHovered ? '6px' : '4px',
-          height: isHovered ? '6px' : '4px',
-          transform: 'translate(-50%, -50%)',
-          boxShadow: '0 0 10px #8F1265',
-        }}
-      />
+    <div
+      className="fixed top-0 left-0 pointer-events-none z-[450] flex items-center justify-center rounded-full select-none"
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        transform: `translate3d(${pos.x - size / 2}px, ${pos.y - size / 2}px, 0) scale(${
+          pressed ? 0.88 : 1
+        })`,
+        backgroundColor: hasLabel ? '#ff3b12' : 'transparent',
+        border: '1.75px solid #ff3b12',
+        transition:
+          'width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease, transform 0.08s linear',
+      }}
+      aria-hidden="true"
+    >
+      {hasLabel && (
+        <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-[0.12em] text-white text-center px-1">
+          {label}
+        </span>
+      )}
     </div>
   );
 };

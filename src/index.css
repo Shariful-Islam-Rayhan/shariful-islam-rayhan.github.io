@@ -1,162 +1,115 @@
 @import "tailwindcss";
 
+:root {
+  --black: #050505;
+  --ink: #11100f;
+  --ivory: #f1eee6;
+  --muted-dark: #aaa79f;
+  --muted-light: #66625b;
+  --signal: #ff3b12;
+  --line-dark: rgba(241, 238, 230, 0.24);
+  --line-light: rgba(5, 5, 5, 0.2);
+  --ease-physical: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
   html {
-    font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #f5f5f5;
-    color: #1c1c1c;
+    font-family: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+    background-color: var(--black);
+    color: var(--ivory);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #f5f5f5;
-    color: #1c1c1c;
+    background-color: var(--black);
+    color: var(--ivory);
   }
 
   ::selection {
-    background-color: #1c1c1c;
-    color: #f5f5f5;
+    background-color: var(--signal);
+    color: #ffffff;
   }
 }
 
-.font-quicksand {
-  font-family: 'Quicksand', sans-serif;
+.font-display {
+  font-family: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  font-variation-settings: 'wdth' 100, 'wght' 800;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
 }
 
-.font-special-elite {
-  font-family: 'Special Elite', monospace;
+.font-mono-meta {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
-/* Scroll-snap stage */
-.snap-stage {
-  height: 100svh;
-  overflow-y: auto;
-  scroll-snap-type: y proximity;
-  scroll-behavior: smooth;
-}
-
-@media (min-width: 1024px) {
-  .snap-stage {
-    scroll-snap-type: y mandatory;
+/* Preloader signature thread animation */
+@keyframes drawSignature {
+  0% {
+    stroke-dashoffset: 1200;
+  }
+  100% {
+    stroke-dashoffset: 0;
   }
 }
 
-.snap-section {
-  min-height: 100svh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+.animate-signature {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: drawSignature 1.25s var(--ease-physical) forwards;
 }
 
-/* Per-pose continuous video-like character animations */
-@keyframes heroWalkBob {
+/* Blur-to-sharp reveal (matching dakshgajjar.com) */
+.blur-reveal {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(22px);
+  transition:
+    opacity 0.76s var(--ease-physical),
+    filter 0.76s var(--ease-physical),
+    transform 0.76s var(--ease-physical);
+}
+
+.blur-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0px);
+}
+
+/* Ambient subtle world float */
+@keyframes worldBreathe {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg) scale(1);
-  }
-  25% {
-    transform: translateY(-7px) rotate(-1.2deg) scale(1.012);
+    transform: translateY(0px);
   }
   50% {
-    transform: translateY(-1px) rotate(0.6deg) scale(1);
-  }
-  75% {
-    transform: translateY(-6px) rotate(1.2deg) scale(1.012);
+    transform: translateY(-6px);
   }
 }
 
-@keyframes deskWorkBob {
+.world-breathe {
+  animation: worldBreathe 5s ease-in-out infinite;
+}
+
+/* Untangle knot pulse */
+@keyframes knotPulse {
   0%, 100% {
-    transform: translateY(0px) rotate(-0.4deg);
+    transform: scale(1) rotate(0deg);
   }
   50% {
-    transform: translateY(-4px) rotate(0.5deg);
+    transform: scale(1.02) rotate(1deg);
   }
 }
 
-@keyframes coffeeBreath {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
+.knot-pulse {
+  animation: knotPulse 6s ease-in-out infinite;
+}
+
+/* Hide default cursor on desktop when custom cursor active */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button {
+    cursor: none !important;
   }
-  50% {
-    transform: translateY(-5px) scale(1.015);
-  }
-}
-
-@keyframes bikePedal {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px) rotate(-0.6deg);
-  }
-  25% {
-    transform: translateY(-5px) translateX(3px) rotate(0.7deg);
-  }
-  50% {
-    transform: translateY(-1px) translateX(5px) rotate(0.2deg);
-  }
-  75% {
-    transform: translateY(-5px) translateX(2px) rotate(-0.4deg);
-  }
-}
-
-@keyframes coolCallGroove {
-  0%, 100% {
-    transform: translateY(0px) rotate(-1deg) scale(1);
-  }
-  50% {
-    transform: translateY(-6px) rotate(1.4deg) scale(1.018);
-  }
-}
-
-.puppet-idle-home {
-  animation: heroWalkBob 3.4s ease-in-out infinite;
-}
-
-.puppet-idle-works {
-  animation: deskWorkBob 3.8s ease-in-out infinite;
-}
-
-.puppet-idle-timeline {
-  animation: coffeeBreath 4.2s ease-in-out infinite;
-}
-
-.puppet-idle-about {
-  animation: bikePedal 2.4s ease-in-out infinite;
-}
-
-.puppet-idle-contact {
-  animation: coolCallGroove 3.2s ease-in-out infinite;
-}
-
-/* Torn parchment paper edge */
-.chipped-paper {
-  filter: url(#chipped-edges);
-}
-
-/* Vertical roll-up letter hover (cartooneast nav overlay) */
-.roll-link {
-  display: inline-flex;
-  overflow: hidden;
-  line-height: 1.05;
-}
-
-.roll-char {
-  display: inline-block;
-  position: relative;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.roll-link:hover .roll-char {
-  transform: translateY(-100%);
-}
-
-/* Hide scrollbars inside folder/cert lists */
-.clean-scroll::-webkit-scrollbar {
-  width: 5px;
-}
-.clean-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.clean-scroll::-webkit-scrollbar-thumb {
-  background: rgba(28, 28, 28, 0.16);
-  border-radius: 9999px;
 }
 
 @media print {
