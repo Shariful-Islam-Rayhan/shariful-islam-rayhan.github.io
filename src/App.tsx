@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowUp, FileText, Star, Award } from 'lucide-react';
 import {
   PERSONAL_INFO,
@@ -9,11 +9,28 @@ import {
 } from './data/portfolioData';
 import { ThreadPreloader } from './components/ThreadPreloader';
 import { CustomCursor } from './components/CustomCursor';
-import { ContinuousThread } from './components/ContinuousThread';
 import { SiteHeader } from './components/SiteHeader';
 import { ProjectWorlds } from './components/ProjectWorlds';
 import { UntangleModal } from './components/UntangleModal';
 import { CvModal } from './components/CvModal';
+import { ScrollPath } from './components/ScrollPath';
+import { useScrollProgress } from './hooks/useScrollProgress';
+
+const LEFT_CAPS = [
+  ['Full-Stack Platforms', 'React, Next.js, TypeScript & modern web architecture.'],
+  ['E-Commerce Systems', 'High-conversion storefronts & global payment flows.'],
+  ['Google Cloud Architect', 'Professional Cloud Architect (GCP), GKE & IAM.'],
+  ['API & Automation', 'Node.js REST APIs, CI/CD & Cloudflare Workers.'],
+  ['Technical SEO & Perf', '95+ Core Web Vitals, schema & indexing systems.'],
+];
+
+const RIGHT_CAPS = [
+  ['Cisco Networking', 'CCNA routing, switching, VLANs, OSPF & BGP core.'],
+  ['MikroTik RouterOS', 'MTCNA queues, firewall hardening & site VPNs.'],
+  ['Windows Server & AD', 'Active Directory, GPOs, DNS/DHCP & Hyper-V.'],
+  ['VMware Virtualization', 'VCP 6.5 ESXi hosts, vCenter HA & data centers.'],
+  ['Zero-Trust Security', 'Cisco Cybersecurity, Cloudflare WAF & DR plans.'],
+];
 
 export function App() {
   const [isLightHeader, setIsLightHeader] = useState(false);
@@ -23,7 +40,16 @@ export function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
 
-  // Header light/dark auto-contrast observer
+  const workRef = useRef<HTMLElement>(null);
+  const capRef = useRef<HTMLElement>(null);
+  const aboutRef = useRef<HTMLElement>(null);
+  const contactRef = useRef<HTMLElement>(null);
+
+  const workProgress = useScrollProgress(workRef, 0.9, 0.15);
+  const capProgress = useScrollProgress(capRef, 0.9, 0.15);
+  const aboutProgress = useScrollProgress(aboutRef, 0.9, 0.15);
+  const contactProgress = useScrollProgress(contactRef, 0.95, 0.15);
+
   useEffect(() => {
     const sections = Array.from(
       document.querySelectorAll('[data-theme-section]')
@@ -42,7 +68,6 @@ export function App() {
     );
     sections.forEach((sec) => headerObs.observe(sec));
 
-    // Blur-to-sharp reveal observer
     const reveals = Array.from(document.querySelectorAll('.blur-reveal'));
     const revealObs = new IntersectionObserver(
       (entries) => {
@@ -76,176 +101,259 @@ export function App() {
     <div id="top" className="relative bg-[#050505] text-[#f1eee6] min-h-screen overflow-x-clip">
       <ThreadPreloader />
       <CustomCursor />
-      <ContinuousThread />
       <SiteHeader isLightSection={isLightHeader} onOpenCv={() => setCvOpen(true)} />
 
-      {/* ================= 1. HERO (DARK #050505) ================= */}
+      {/* =================================================================
+          1. HERO (DARK #050505 — exact frame_00 / frame_03 composition)
+         ================================================================= */}
       <section
         data-theme-section="dark"
-        className="relative min-h-[100svh] bg-[#050505] text-[#f1eee6] px-5 sm:px-10 pt-28 pb-10 flex flex-col justify-between"
+        className="relative min-h-[100svh] bg-[#050505] text-[#f1eee6] px-5 sm:px-10 pt-24 pb-10 flex flex-col justify-between overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto w-full my-auto pt-6 relative z-20">
-          <div className="font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#ff3b12] mb-5">
-            SHARIFUL ISLAM RAYHAN // DUBAI, UAE
-          </div>
-          <h1 className="font-display text-[13vw] sm:text-[10.5vw] lg:text-[124px] uppercase tracking-[-0.045em] leading-[0.9]">
+        {/* Iconic Hero Red Thread weaving from SR across giant letters to target dot */}
+        <svg
+          viewBox="0 0 1440 820"
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full pointer-events-none z-20"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M 88 92
+               C 110 210, 260 280, 460 320
+               C 310 380, 75 410, 42 465
+               C 25 495, 110 515, 290 515
+               L 1110 515
+               C 1185 515, 1170 598, 1085 604
+               C 995 610, 995 510, 1075 515
+               C 1135 520, 1115 620, 1075 648
+               C 1045 668, 1085 680, 1052 708"
+            stroke="#ff3b12"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            className="animate-hero-thread"
+          />
+          <circle cx="1048" cy="714" r="10" stroke="#ff3b12" strokeWidth="1.6" />
+          <circle cx="1048" cy="714" r="3" fill="#ff3b12" />
+        </svg>
+
+        <div className="max-w-[1360px] mx-auto w-full my-auto relative z-10">
+          <h1 className="font-display text-[14vw] sm:text-[13.2vw] xl:text-[182px] uppercase tracking-[-0.055em] leading-[0.86] text-[#f1eee6] select-none">
             I ARCHITECT
             <br />
-            <span className="inline-block pl-[6vw] sm:pl-[5vw]">SYSTEMS</span>
+            SYSTEMS
             <br />
-            THAT SCALE<span className="text-[#ff3b12]">.</span>
+            THAT SCALE.
           </h1>
         </div>
 
-        <div className="max-w-6xl mx-auto w-full pt-10 border-t border-[#f1eee6]/15 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <p className="font-mono-meta text-xs sm:text-sm text-[#aaa79f] max-w-md leading-relaxed">
-            Senior IT Leadership at ICT International LLC. Working across enterprise networks, cloud infrastructure &amp; full-stack platforms.
+        <div className="max-w-[1360px] mx-auto w-full pt-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6 relative z-20">
+          <p className="font-mono-meta text-xs sm:text-[13px] text-[#f1eee6]/85 max-w-md leading-relaxed">
+            Senior IT Leadership working across enterprise networks, cloud infrastructure, and full-stack platforms in Dubai, UAE.
           </p>
 
           <a
             href="#work"
             data-cursor="SCROLL"
-            className="inline-flex items-center gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em] text-[#f1eee6] hover:text-[#ff3b12] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 font-mono-meta text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#aaa79f] hover:text-[#f1eee6] transition-colors shrink-0"
           >
             <span>SCROLL TO FOLLOW THE THREAD</span>
-            <ArrowDown className="w-4 h-4 text-[#ff3b12]" />
+            <ArrowDown className="w-3.5 h-3.5 text-[#ff3b12]" />
           </a>
         </div>
       </section>
 
-      {/* ================= 2. PHILOSOPHY / LIGHTBULB (LIGHT #f1eee6) ================= */}
+      {/* =================================================================
+          2. PHILOSOPHY / LIGHTBULB (LIGHT #f1eee6 — exact frame_04 layout)
+         ================================================================= */}
       <section
         id="work"
+        ref={workRef}
         data-theme-section="light"
-        className="relative bg-[#f1eee6] text-[#050505] py-24 sm:py-32 px-5 sm:px-10"
+        className="relative min-h-[95svh] bg-[#f1eee6] text-[#050505] px-5 sm:px-10 py-20 sm:py-28 flex items-center overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto">
-          <div className="blur-reveal">
-            <h2 className="font-display text-[10vw] sm:text-[7vw] lg:text-[82px] uppercase max-w-4xl">
-              FROM INFRASTRUCTURE TO WHAT FEELS RIGHT<span className="text-[#ff3b12]">.</span>
+        <div className="max-w-[1360px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left 4-line giant display heading (exact frame_04) */}
+          <div className="lg:col-span-7 blur-reveal">
+            <h2 className="font-display text-[12.5vw] sm:text-[8.5vw] lg:text-[106px] uppercase tracking-[-0.055em] leading-[0.87]">
+              FROM WHAT
+              <br />
+              <span className="inline-block pl-5 sm:pl-10">TEAMS NEED</span>
+              <br />
+              TO WHAT
+              <br />
+              <span className="inline-block pl-4 sm:pl-8">SCALES RIGHT.</span>
             </h2>
-            <p className="font-mono-meta text-xs sm:text-sm text-[#66625b] max-w-lg mt-5">
-              I connect human intent, resilient network engineering, and modern full-stack software underneath.
+            <p className="font-mono-meta text-xs sm:text-sm text-[#66625b] max-w-md mt-8">
+              I connect human intent, resilient infrastructure, and modern software systems underneath.
             </p>
           </div>
 
-          {/* Central Vermilion SVG Lightbulb Diagram */}
-          <div className="mt-14 sm:mt-20 flex justify-center">
-            <svg viewBox="0 0 460 280" className="w-full max-w-lg h-auto" fill="none">
-              <circle cx="230" cy="120" r="76" stroke="#ff3b12" strokeWidth="1.75" />
-              <path
-                d="M 198 186 L 262 186 M 204 202 L 256 202 M 214 218 L 246 218"
-                stroke="#050505"
-                strokeWidth="2"
-                strokeLinecap="round"
+          {/* Right continuous scroll-drawn organic Lightbulb SVG (exact frame_04) */}
+          <div className="lg:col-span-5 flex justify-center">
+            <svg viewBox="0 0 420 520" className="w-full max-w-[380px] h-auto overflow-visible" fill="none">
+              <ScrollPath
+                d="M 210 -40
+                   L 210 155
+                   C 210 265, 222 292, 236 292
+                   C 254 292, 252 252, 274 220
+                   C 314 172, 344 134, 344 92
+                   C 344 26, 286 -12, 210 -12
+                   C 134 -12, 76 26, 76 92
+                   C 76 146, 118 186, 152 222
+                   C 168 240, 174 256, 174 282
+                   L 174 338
+                   C 174 356, 190 364, 214 364
+                   L 280 364
+                   C 310 364, 316 408, 282 408
+                   L 184 408
+                   C 150 408, 144 436, 166 456
+                   L 166 500"
+                progress={workProgress}
+                strokeWidth={1.85}
               />
-              {/* Filament thread */}
-              <path
-                d="M 212 186 L 212 128 C 212 104, 248 104, 248 128 L 248 186"
-                stroke="#ff3b12"
-                strokeWidth="1.75"
-              />
-              {/* Node Labels */}
-              <circle cx="154" cy="120" r="4.5" fill="#ff3b12" />
-              <text x="58" y="124" fill="#050505" fontFamily="IBM Plex Mono" fontSize="11">INTENT</text>
-
-              <circle cx="230" cy="44" r="4.5" fill="#ff3b12" />
-              <text x="190" y="26" fill="#050505" fontFamily="IBM Plex Mono" fontSize="11">INTERACTION</text>
-
-              <circle cx="306" cy="120" r="4.5" fill="#ff3b12" />
-              <text x="322" y="124" fill="#050505" fontFamily="IBM Plex Mono" fontSize="11">SYSTEMS</text>
+              {/* Node Labels matching frame_04 */}
+              <text x="358" y="102" fill="#050505" fontFamily="IBM Plex Mono" fontSize="11">INTENT</text>
+              <text x="322" y="392" fill="#050505" fontFamily="IBM Plex Mono" fontSize="11">INTERACTION</text>
+              <text x="190" y="492" fill="#66625b" fontFamily="IBM Plex Mono" fontSize="11">SYSTEMS</text>
             </svg>
           </div>
         </div>
       </section>
 
-      {/* ================= 3. CAPABILITIES & 12 CERTIFICATIONS (DARK #050505) ================= */}
+      {/* =================================================================
+          3. CAPABILITIES GIANT RED CIRCLE (DARK #050505 — exact frame_05 & 06)
+         ================================================================= */}
       <section
         id="capabilities"
+        ref={capRef}
         data-theme-section="dark"
-        className="relative bg-[#050505] text-[#f1eee6] py-24 sm:py-32 px-5 sm:px-10 border-t border-[#f1eee6]/15"
+        className="relative bg-[#050505] text-[#f1eee6] py-24 sm:py-32 px-5 sm:px-10 overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto">
-          <div className="blur-reveal">
-            <span className="font-mono-meta text-xs uppercase tracking-[0.14em] text-[#ff3b12] block mb-4">
-              CAPABILITIES
-            </span>
-            <h2 className="font-display text-[10vw] sm:text-[6.8vw] lg:text-[78px] uppercase max-w-5xl">
-              I DESIGN THE EXPERIENCE. AND THE SYSTEMS BEHIND IT<span className="text-[#ff3b12]">.</span>
+        <div className="max-w-[1360px] mx-auto relative">
+          {/* Exact 3-line heading with red 3rd line BEHIND IT. */}
+          <div className="blur-reveal mb-12 sm:mb-20">
+            <h2 className="font-display text-[10vw] sm:text-[6.8vw] lg:text-[92px] uppercase tracking-[-0.05em] leading-[0.89]">
+              I DESIGN THE EXPERIENCE.
+              <br />
+              <span className="inline-block pl-4 sm:pl-8">AND THE INFRASTRUCTURE</span>
+              <br />
+              <span className="text-[#ff3b12]">BEHIND IT.</span>
             </h2>
           </div>
 
-          {/* Two Parallel Vertical Vermilion Thread Tracks */}
-          <div className="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-16">
-            {/* Column 1: Full-Stack & Cloud */}
-            <div>
-              <div className="font-mono-meta text-xs uppercase tracking-[0.14em] text-[#ff3b12] mb-6">
-                01 // FULL-STACK &amp; CLOUD ARCHITECTURE
-              </div>
-              <ul className="relative pl-7 border-l border-[#ff3b12]/60 space-y-7">
-                {[
-                  ['Full-Stack Platforms', 'React, Next.js, TypeScript, Astro & high-speed UI systems'],
-                  ['E-Commerce Engineering', 'Multi-currency storefronts, checkout funnels & inventory'],
-                  ['Google Cloud Architect', 'Professional Cloud Architect (GCP), Kubernetes & IAM'],
-                  ['API & Automation', 'Node.js REST APIs, CI/CD pipelines & Cloudflare edge'],
-                  ['Technical SEO & Perf', '95+ Core Web Vitals, structured schema & indexing'],
-                ].map(([title, desc]) => (
-                  <li key={title} className="relative blur-reveal">
-                    <span className="absolute -left-[33px] top-1.5 w-3 h-3 rounded-full bg-[#050505] border-2 border-[#ff3b12]" />
-                    <strong className="font-display text-xl sm:text-2xl uppercase block text-[#f1eee6]">
-                      {title}
-                    </strong>
-                    <small className="font-mono-meta text-xs text-[#aaa79f] block mt-1">
-                      {desc}
-                    </small>
-                  </li>
-                ))}
-              </ul>
+          {/* Desktop: Exact Giant Red Circle Ring with 5 left & 5 right arc nodes */}
+          <div className="relative">
+            {/* Top label bar matching PRODUCT DESIGN / AI SYSTEMS */}
+            <div className="grid grid-cols-2 max-w-4xl mx-auto mb-8 font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#aaa79f]">
+              <div className="text-left sm:text-center">FULL-STACK &amp; CLOUD</div>
+              <div className="text-right sm:text-center">ENTERPRISE SYSTEMS</div>
             </div>
 
-            {/* Column 2: Network & IT Infrastructure */}
-            <div>
-              <div className="font-mono-meta text-xs uppercase tracking-[0.14em] text-[#ff3b12] mb-6">
-                02 // ENTERPRISE NETWORK &amp; SYSTEMS
-              </div>
-              <ul className="relative pl-7 border-l border-[#ff3b12]/60 space-y-7">
-                {[
-                  ['Cisco Routing & Switching', 'CCNA, VLAN segmentation, OSPF/BGP & multi-switch core'],
-                  ['MikroTik RouterOS', 'MTCNA, QoS queues, IPsec/WireGuard site-to-site VPN'],
-                  ['Windows Server & AD DS', 'MCP/MCSA domain controllers, GPOs & Hyper-V clusters'],
-                  ['VMware Virtualization', 'VCP 6.5 ESXi hosts, vCenter HA/DRS & data center'],
-                  ['Zero-Trust Security', 'Cisco Cybersecurity, Cloudflare WAF & disaster recovery'],
-                ].map(([title, desc]) => (
-                  <li key={title} className="relative blur-reveal">
-                    <span className="absolute -left-[33px] top-1.5 w-3 h-3 rounded-full bg-[#050505] border-2 border-[#ff3b12]" />
-                    <strong className="font-display text-xl sm:text-2xl uppercase block text-[#f1eee6]">
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[540px]">
+              {/* Left Semicircle Items (Right-aligned on desktop) */}
+              <div className="lg:col-span-4 space-y-8 lg:text-right relative z-20">
+                {LEFT_CAPS.map(([title, desc], i) => (
+                  <div
+                    key={title}
+                    className={`blur-reveal ${
+                      i === 0 || i === 4 ? 'lg:pr-0' : i === 1 || i === 3 ? 'lg:pr-8' : 'lg:pr-12'
+                    }`}
+                  >
+                    <h3 className="text-xl sm:text-2xl font-medium text-[#f1eee6] tracking-tight">
                       {title}
-                    </strong>
-                    <small className="font-mono-meta text-xs text-[#aaa79f] block mt-1">
+                    </h3>
+                    <p className="font-mono-meta text-[11px] text-[#aaa79f] mt-1 leading-relaxed">
                       {desc}
-                    </small>
-                  </li>
+                    </p>
+                  </div>
                 ))}
-              </ul>
+              </div>
+
+              {/* Center Giant Scroll-Drawn Red Circle SVG */}
+              <div className="hidden lg:flex lg:col-span-4 justify-center items-center relative z-10">
+                <svg viewBox="0 0 460 620" className="w-[460px] h-[620px] overflow-visible" fill="none">
+                  {/* Top incoming stem */}
+                  <ScrollPath
+                    d="M 230 -40 L 230 60"
+                    progress={Math.min(1, capProgress * 3.5)}
+                    strokeWidth={1.8}
+                    showTip={false}
+                  />
+                  {/* Left Semicircle Arc */}
+                  <ScrollPath
+                    d="M 230 60 A 230 230 0 0 0 230 520"
+                    progress={Math.min(1, Math.max(0, (capProgress - 0.1) * 1.45))}
+                    strokeWidth={1.8}
+                  />
+                  {/* Right Semicircle Arc */}
+                  <ScrollPath
+                    d="M 230 60 A 230 230 0 0 1 230 520"
+                    progress={Math.min(1, Math.max(0, (capProgress - 0.1) * 1.45))}
+                    strokeWidth={1.8}
+                  />
+                  {/* Bottom exit stem descending to Project 01 */}
+                  <ScrollPath
+                    d="M 230 520 L 230 625 C 230 645, 212 652, 200 662"
+                    progress={Math.min(1, Math.max(0, (capProgress - 0.72) * 3.5))}
+                    strokeWidth={1.8}
+                  />
+                  {/* 5 Left Arc Nodes + 5 Right Arc Nodes */}
+                  {[-62, -31, 0, 31, 62].map((deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    const lx = 230 - 230 * Math.cos(rad);
+                    const rx = 230 + 230 * Math.cos(rad);
+                    const y = 290 + 230 * Math.sin(rad);
+                    return (
+                      <g key={deg}>
+                        <circle cx={lx} cy={y} r="6.5" stroke="#ff3b12" strokeWidth="1.4" fill="#050505" />
+                        <circle cx={lx} cy={y} r="2.2" fill="#ff3b12" />
+                        <circle cx={rx} cy={y} r="6.5" stroke="#ff3b12" strokeWidth="1.4" fill="#050505" />
+                        <circle cx={rx} cy={y} r="2.2" fill="#ff3b12" />
+                      </g>
+                    );
+                  })}
+                  <circle cx="230" cy="520" r="3.5" fill="#ff3b12" />
+                </svg>
+              </div>
+
+              {/* Right Semicircle Items (Left-aligned on desktop) */}
+              <div className="lg:col-span-4 space-y-8 lg:text-left relative z-20">
+                {RIGHT_CAPS.map(([title, desc], i) => (
+                  <div
+                    key={title}
+                    className={`blur-reveal ${
+                      i === 0 || i === 4 ? 'lg:pl-0' : i === 1 || i === 3 ? 'lg:pl-8' : 'lg:pl-12'
+                    }`}
+                  >
+                    <h3 className="text-xl sm:text-2xl font-medium text-[#f1eee6] tracking-tight">
+                      {title}
+                    </h3>
+                    <p className="font-mono-meta text-[11px] text-[#aaa79f] mt-1 leading-relaxed">
+                      {desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Expandable 12 Verified Certifications Drawer */}
-          <div className="mt-14 pt-8 border-t border-[#f1eee6]/15">
+          <div className="mt-16 text-center">
             <button
               type="button"
               onClick={() => setShowCerts((prev) => !prev)}
               data-cursor="CERTS"
-              className="inline-flex items-center gap-2.5 font-mono-meta text-xs uppercase tracking-[0.12em] px-4 py-2.5 border border-[#f1eee6]/25 hover:border-[#ff3b12] hover:text-[#ff3b12] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#aaa79f] hover:text-[#ff3b12] border-b border-[#f1eee6]/25 hover:border-[#ff3b12] pb-1 transition-colors cursor-pointer"
             >
-              <Award className="w-4 h-4 text-[#ff3b12]" />
+              <Award className="w-3.5 h-3.5 text-[#ff3b12]" />
               <span>
-                {showCerts ? 'HIDE' : 'VIEW ALL'} {CERTIFICATIONS.length} VERIFIED CERTIFICATIONS
+                {showCerts ? 'HIDE' : 'INSPECT ALL'} {CERTIFICATIONS.length} VERIFIED CERTIFICATIONS
               </span>
             </button>
 
             {showCerts && (
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono-meta">
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono-meta text-left">
                 {CERTIFICATIONS.map((c) => (
                   <div key={c.id} className="border border-[#f1eee6]/15 bg-[#11100f] p-4">
                     <div className="text-[10px] text-[#ff3b12] uppercase">
@@ -262,83 +370,55 @@ export function App() {
         </div>
       </section>
 
-      {/* ================= 4. SELECTED PROJECTS (6 ALTERNATING WORLDS) ================= */}
+      {/* =================================================================
+          4. SELECTED PROJECTS (6 ALTERNATING WORLDS)
+         ================================================================= */}
       <ProjectWorlds />
 
-      {/* ================= 5. ABOUT, REVIEWS, PRICING & FINGERPRINT (LIGHT #f1eee6) ================= */}
+      {/* =================================================================
+          5. ABOUT & INTRICATE FINGERPRINT (LIGHT #f1eee6 — exact frame_10 & 11)
+         ================================================================= */}
       <section
         id="about"
+        ref={aboutRef}
         data-theme-section="light"
-        className="relative bg-[#f1eee6] text-[#050505] py-24 sm:py-32 px-5 sm:px-10 border-t border-[#050505]/10"
+        className="relative bg-[#f1eee6] text-[#050505] py-20 sm:py-28 px-5 sm:px-10 overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column */}
-          <div className="lg:col-span-7 space-y-6">
+        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column (exact frame_11 editorial hierarchy) */}
+          <div className="lg:col-span-6 space-y-6">
             <div className="blur-reveal">
-              <h2 className="font-display text-[10vw] sm:text-[6.2vw] lg:text-[72px] uppercase">
-                EVERY SYSTEM CARRIES A HUMAN IMPRINT<span className="text-[#ff3b12]">.</span>
+              <h2 className="font-display text-[11.5vw] sm:text-[7vw] lg:text-[84px] uppercase tracking-[-0.05em] leading-[0.88]">
+                EVERY SYSTEM
+                <br />
+                CARRIES A
+                <br />
+                HUMAN IMPRINT.
               </h2>
             </div>
 
-            {/* Clean Mode Tabs: Bio / Reviews / Pricing Plans */}
-            <div className="inline-flex border border-[#050505]/25 font-mono-meta text-[11px] uppercase">
-              {(
-                [
-                  ['bio', 'BIO'],
-                  ['reviews', `REVIEWS (${TESTIMONIALS.length})`],
-                  ['plans', 'PLANS (AED 2K–10K)'],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setAboutTab(key)}
-                  data-cursor="TAB"
-                  className={`px-3.5 py-1.5 transition-colors cursor-pointer ${
-                    aboutTab === key
-                      ? 'bg-[#050505] text-[#f1eee6]'
-                      : 'text-[#050505] hover:bg-[#050505]/5'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
             {aboutTab === 'bio' && (
-              <div className="space-y-6">
-                <p className="text-lg sm:text-2xl leading-relaxed text-[#050505]/90 font-medium">
-                  {PERSONAL_INFO.extendedBio}
+              <>
+                <p className="text-lg sm:text-2xl leading-[1.55] text-[#66625b] max-w-xl font-normal">
+                  Mine comes from orchestrating resilient enterprise networks, shaping modern web experiences, and engineering systems that never fail under pressure.
                 </p>
 
-                <div className="pt-5 border-t border-[#050505]/20 flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <div className="font-display text-2xl uppercase">
-                      {PERSONAL_INFO.name}<span className="text-[#ff3b12]">.</span>
-                    </div>
-                    <div className="font-mono-meta text-xs text-[#66625b] mt-1">
-                      Senior IT Leadership &bull; Systems Architect &bull; Dubai, UAE
-                    </div>
+                <div className="pt-6 border-t border-[#050505]/15">
+                  <div className="font-display text-2xl sm:text-3xl uppercase tracking-[-0.03em]">
+                    SHARIFUL ISLAM RAYHAN.
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setCvOpen(true)}
-                    data-cursor="CV"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#050505] text-[#f1eee6] font-mono-meta text-xs uppercase tracking-[0.1em] hover:bg-[#ff3b12] transition-colors cursor-pointer"
-                  >
-                    <FileText className="w-4 h-4" />
-                    <span>VIEW / PRINT CV</span>
-                  </button>
+                  <div className="font-mono-meta text-xs text-[#66625b] mt-1">
+                    Senior IT Leadership. Full-Stack Architect. Dubai, UAE.
+                  </div>
                 </div>
-              </div>
+              </>
             )}
 
             {aboutTab === 'reviews' && (
-              <div className="space-y-3 max-h-[360px] overflow-y-auto pr-1">
+              <div className="space-y-3 max-h-[320px] overflow-y-auto pr-1">
                 {TESTIMONIALS.map((rev) => (
-                  <div key={rev.id} className="border border-[#050505]/20 bg-white p-4">
-                    <div className="flex items-center justify-between mb-1.5">
+                  <div key={rev.id} className="border border-[#050505]/20 bg-[#f8f6f0] p-4">
+                    <div className="flex items-center justify-between mb-1">
                       <span className="font-mono-meta text-[11px] font-semibold uppercase">
                         {rev.clientName} — {rev.company}
                       </span>
@@ -362,9 +442,7 @@ export function App() {
                   <div
                     key={plan.id}
                     className={`border p-4 flex flex-col justify-between ${
-                      plan.popular
-                        ? 'border-[#ff3b12] bg-white'
-                        : 'border-[#050505]/20 bg-[#e9e5dc]'
+                      plan.popular ? 'border-[#ff3b12] bg-white' : 'border-[#050505]/20 bg-[#e9e5dc]'
                     }`}
                   >
                     <div>
@@ -375,58 +453,104 @@ export function App() {
                       <div className="text-lg font-bold mt-1">
                         {plan.currency} {plan.price.toLocaleString()}
                       </div>
-                      <p className="text-[11px] text-[#66625b] mt-2 line-clamp-3">
-                        {plan.tagline}
-                      </p>
                     </div>
                     <a
                       href={PERSONAL_INFO.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1 text-[11px] uppercase underline hover:text-[#ff3b12]"
+                      className="mt-3 inline-flex items-center gap-1 text-[10px] uppercase underline hover:text-[#ff3b12]"
                     >
-                      <span>BOOK NOW</span>
+                      <span>BOOK</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>
                 ))}
               </div>
             )}
+
+            {/* Minimal inline switcher (zero visual clutter) */}
+            <div className="flex flex-wrap items-center gap-5 pt-2 font-mono-meta text-[11px] uppercase tracking-[0.12em]">
+              {(
+                [
+                  ['bio', 'BIO'],
+                  ['reviews', `REVIEWS (${TESTIMONIALS.length})`],
+                  ['plans', 'PLANS (AED 2K–10K)'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setAboutTab(key)}
+                  data-cursor="TAB"
+                  className={`cursor-pointer pb-0.5 transition-colors ${
+                    aboutTab === key
+                      ? 'text-[#ff3b12] border-b border-[#ff3b12] font-semibold'
+                      : 'text-[#66625b] hover:text-[#050505]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setCvOpen(true)}
+                data-cursor="CV"
+                className="inline-flex items-center gap-1.5 text-[#050505] hover:text-[#ff3b12] border-b border-[#050505] hover:border-[#ff3b12] pb-0.5 cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>VIEW CV</span>
+              </button>
+            </div>
           </div>
 
-          {/* Right Column: Continuous Vermilion SVG Fingerprint */}
-          <div className="lg:col-span-5 flex justify-center">
-            <svg viewBox="0 0 320 380" className="w-full max-w-[320px] h-auto" fill="none">
-              {[24, 42, 60, 78, 96, 114, 132].map((r, i) => (
-                <path
-                  key={r}
-                  d={`M ${160 - r} ${220 + (i % 2) * 8} C ${160 - r} ${190 - r * 1.1}, ${
-                    160 + r
-                  } ${190 - r * 1.1}, ${160 + r} ${220 - (i % 2) * 6} C ${160 + r} ${
-                    260 + r * 0.45
-                  }, ${160 + r * 0.4} ${300 + r * 0.25}, ${160 - r * 0.25} ${320 + i * 3}`}
-                  stroke="#ff3b12"
-                  strokeWidth="1.65"
-                  strokeLinecap="round"
-                  opacity={1 - i * 0.08}
+          {/* Right Column: Massive Intricate Scroll-Drawn Red Fingerprint (exact frame_10 & 11) */}
+          <div className="lg:col-span-6 flex justify-center">
+            <svg viewBox="0 0 420 520" className="w-full max-w-[420px] h-auto overflow-visible" fill="none">
+              {/* Outer top entry strand flowing down into concentric organic fingerprint ridges */}
+              <ScrollPath
+                d="M 190 -40 C 175 18, 210 38, 210 56
+                   C 295 56, 362 128, 362 232
+                   C 362 340, 315 418, 240 448
+                   L 96 520"
+                progress={aboutProgress}
+                strokeWidth={1.7}
+              />
+              {[
+                'M 122 108 C 165 62, 268 62, 318 128 C 352 178, 344 282, 298 358 C 266 408, 206 430, 148 418',
+                'M 96 168 C 110 102, 186 78, 252 94 C 318 110, 336 188, 314 274 C 296 344, 246 394, 172 396',
+                'M 86 238 C 86 156, 142 102, 214 106 C 282 110, 312 174, 294 256 C 278 326, 224 374, 152 366',
+                'M 94 294 C 98 202, 134 132, 204 128 C 264 124, 288 182, 272 252 C 258 310, 206 348, 148 336',
+                'M 118 324 C 112 246, 138 158, 198 152 C 248 148, 266 196, 250 256 C 236 300, 194 322, 158 308',
+                'M 142 300 C 138 238, 154 178, 196 176 C 232 174, 242 212, 228 256 C 218 286, 186 298, 166 278',
+                'M 168 270 C 166 234, 174 202, 198 202 C 216 202, 220 226, 208 252',
+                'M 192 252 C 192 232, 198 220, 202 224',
+              ].map((d, idx) => (
+                <ScrollPath
+                  key={idx}
+                  d={d}
+                  progress={Math.min(1, Math.max(0, (aboutProgress - idx * 0.05) * 1.45))}
+                  strokeWidth={1.6}
+                  showTip={false}
                 />
               ))}
-              <circle cx="160" cy="190" r="4" fill="#ff3b12" />
             </svg>
           </div>
         </div>
       </section>
 
-      {/* ================= 6. CONTACT FINALE & THREAD KNOT (DARK #050505) ================= */}
+      {/* =================================================================
+          6. CONTACT FINALE & TANGLED KNOT (DARK #050505 — exact final_step_45)
+         ================================================================= */}
       <footer
         id="contact"
+        ref={contactRef}
         data-theme-section="dark"
-        className="relative min-h-[100svh] bg-[#050505] text-[#f1eee6] pt-24 pb-10 px-5 sm:px-10 border-t border-[#f1eee6]/15 flex flex-col justify-between"
+        className="relative min-h-[100svh] bg-[#050505] text-[#f1eee6] pt-24 pb-10 px-5 sm:px-10 flex flex-col justify-between overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-20">
-          {/* Left Finale Copy (exact dakshgajjar.com staggered poster typography) */}
-          <div className="lg:col-span-7 space-y-8">
-            <h2 className="font-display text-[11.5vw] sm:text-[7.2vw] lg:text-[88px] uppercase leading-[0.9]">
+        <div className="max-w-[1360px] mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-20">
+          {/* Left staggered poster typography */}
+          <div className="lg:col-span-7 space-y-10">
+            <h2 className="font-display text-[12.5vw] sm:text-[7.5vw] lg:text-[96px] uppercase tracking-[-0.05em] leading-[0.88]">
               HAVE A
               <br />
               <span className="inline-block pl-6 sm:pl-10">PROBLEM</span>
@@ -449,7 +573,7 @@ export function App() {
             </div>
           </div>
 
-          {/* Right Tangled Knot & Open Circle Handle */}
+          {/* Right giant scroll-drawn looping red knot + open circle handle */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
             <button
               type="button"
@@ -459,24 +583,31 @@ export function App() {
               aria-label="Pull to untangle contact dialog"
             >
               <svg
-                viewBox="0 0 360 360"
-                className={`w-full max-w-[340px] h-auto transition-transform duration-700 ${
-                  untangling ? 'scale-x-125 scale-y-50 opacity-40' : 'knot-pulse'
+                viewBox="0 0 380 420"
+                className={`w-full max-w-[360px] h-auto overflow-visible transition-transform duration-700 ${
+                  untangling ? 'scale-x-125 scale-y-50 opacity-40' : ''
                 }`}
                 fill="none"
               >
-                <path
-                  d="M 80 10 C 180 40, 320 65, 315 155 C 310 245, 70 255, 65 155 C 60 55, 250 30, 270 140 C 290 250, 120 315, 105 205 C 90 95, 285 95, 295 215 C 302 295, 165 305, 195 260 C 215 230, 225 305, 225 338"
-                  stroke="#ff3b12"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
+                <ScrollPath
+                  d="M 110 -50
+                     C 190 10, 345 45, 340 165
+                     C 335 285, 45 295, 40 175
+                     C 35 55, 265 25, 285 155
+                     C 305 285, 105 355, 90 225
+                     C 75 95, 300 95, 310 235
+                     C 318 330, 175 340, 210 295
+                     C 235 262, 245 340, 245 376"
+                  progress={Math.max(0.25, contactProgress)}
+                  strokeWidth={1.85}
+                  showTip={false}
                 />
                 <circle
-                  cx="225"
-                  cy="346"
-                  r="6"
+                  cx="245"
+                  cy="384"
+                  r="7"
                   stroke="#ff3b12"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
                   fill="#050505"
                   className="group-hover:fill-[#ff3b12] transition-colors"
                 />
@@ -488,8 +619,8 @@ export function App() {
           </div>
         </div>
 
-        {/* Bottom Strip: BACK TO TOP + Verified Social Links */}
-        <div className="max-w-6xl mx-auto w-full pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-meta text-[10px] uppercase tracking-[0.12em] text-[#aaa79f] relative z-20">
+        {/* Bottom Strip */}
+        <div className="max-w-[1360px] mx-auto w-full pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-meta text-[10px] uppercase tracking-[0.12em] text-[#aaa79f] relative z-20">
           <a
             href="#top"
             data-cursor="TOP"

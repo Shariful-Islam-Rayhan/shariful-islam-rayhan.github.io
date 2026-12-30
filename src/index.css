@@ -7,8 +7,6 @@
   --muted-dark: #aaa79f;
   --muted-light: #66625b;
   --signal: #ff3b12;
-  --line-dark: rgba(241, 238, 230, 0.24);
-  --line-light: rgba(5, 5, 5, 0.2);
   --ease-physical: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -33,19 +31,19 @@
 
 .font-display {
   font-family: 'Archivo', 'Arial Narrow', Arial, sans-serif;
-  font-variation-settings: 'wdth' 100, 'wght' 820;
-  letter-spacing: -0.045em;
-  line-height: 0.9;
+  font-variation-settings: 'wdth' 100, 'wght' 850;
+  letter-spacing: -0.055em;
+  line-height: 0.87;
 }
 
 .font-mono-meta {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
-/* Preloader signature thread animation */
+/* Preloader cursive signature draw */
 @keyframes drawSignature {
   0% {
-    stroke-dashoffset: 1200;
+    stroke-dashoffset: 2600;
   }
   100% {
     stroke-dashoffset: 0;
@@ -53,16 +51,32 @@
 }
 
 .animate-signature {
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
-  animation: drawSignature 1.25s var(--ease-physical) forwards;
+  stroke-dasharray: 2600;
+  stroke-dashoffset: 2600;
+  animation: drawSignature 1.55s var(--ease-physical) forwards;
+}
+
+/* Hero initial thread draw */
+@keyframes drawHeroThread {
+  0% {
+    stroke-dashoffset: 3200;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-hero-thread {
+  stroke-dasharray: 3200;
+  stroke-dashoffset: 3200;
+  animation: drawHeroThread 1.8s var(--ease-physical) 1.65s forwards;
 }
 
 /* Blur-to-sharp reveal (matching dakshgajjar.com) */
 .blur-reveal {
   opacity: 0;
   filter: blur(10px);
-  transform: translateY(22px);
+  transform: translateY(20px);
   transition:
     opacity 0.76s var(--ease-physical),
     filter 0.76s var(--ease-physical),
@@ -75,32 +89,18 @@
   transform: translateY(0px);
 }
 
-/* Ambient subtle world float */
+/* Ambient float */
 @keyframes worldBreathe {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
   }
 }
 
 .world-breathe {
-  animation: worldBreathe 5s ease-in-out infinite;
-}
-
-/* Untangle knot pulse */
-@keyframes knotPulse {
-  0%, 100% {
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    transform: scale(1.02) rotate(1deg);
-  }
-}
-
-.knot-pulse {
-  animation: knotPulse 6s ease-in-out infinite;
+  animation: worldBreathe 5.5s ease-in-out infinite;
 }
 
 /* Hide default cursor on desktop when custom cursor active */
