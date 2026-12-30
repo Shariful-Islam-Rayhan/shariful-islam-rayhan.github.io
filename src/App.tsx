@@ -59,9 +59,10 @@ export function App() {
   // Silky Awwwards-grade smooth scrolling via Lenis
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      syncTouch: false,
       wheelMultiplier: 0.95,
     });
 
@@ -103,17 +104,17 @@ export function App() {
       {/* Dark Slide-Up Curtain Preloader (exact f_02 / f_06) */}
       <CurtainPreloader />
 
-      {/* Top Dark Announcement Bar (exact mediagremlin.com bar) */}
-      <div className="bg-[#0b0b0c] text-[#f4f2ed] px-4 sm:px-8 py-2 font-mono-meta text-[10px] sm:text-[11px] uppercase tracking-[0.08em]">
-        <div className="max-w-[1320px] mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#ec008c] animate-pulse" />
-            <span>NOW TAKING ON NEW PROJECTS</span>
+      {/* Top Dark Announcement Bar (single-line compact on mobile) */}
+      <div className="bg-[#0b0b0c] text-[#f4f2ed] px-3 sm:px-8 py-2 font-mono-meta text-[9px] sm:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.08em]">
+        <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#ec008c] animate-pulse shrink-0" />
+            <span className="truncate">NOW TAKING ON NEW PROJECTS</span>
           </div>
           <div className="hidden md:block text-[#f4f2ed]/80">
             PACKAGES FROM <span className="text-[#ec008c] font-semibold">AED 2,000</span> &bull; DUBAI, UAE
           </div>
-          <div className="flex items-center gap-4 text-[#f4f2ed]/90">
+          <div className="flex items-center gap-4 text-[#f4f2ed]/90 shrink-0">
             <a href={PERSONAL_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#ec008c] transition-colors">
               {PERSONAL_INFO.whatsappNumber}
             </a>
@@ -125,7 +126,7 @@ export function App() {
       </div>
 
       {/* Sticky Navigation Header */}
-      <header className="sticky top-0 z-[120] bg-[#f4f2ed]/95 backdrop-blur-md border-b border-[#0b0b0c]/10 px-4 sm:px-8 py-3.5">
+      <header className="sticky top-0 z-[120] bg-[#f4f2ed]/95 backdrop-blur-md border-b border-[#0b0b0c]/10 px-3 sm:px-8 py-2.5 sm:py-3.5">
         <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-4">
           {/* Left Logo: 3 Mini Interactive CMY Eyes + Wordmark */}
           <a href="#home" className="flex items-center gap-2.5 shrink-0">
@@ -221,7 +222,7 @@ export function App() {
       <ScrollMorphHero />
 
       {/* ================= 2. SERVICES (3 CMY PILLARS) ================= */}
-      <section id="services" className="py-20 sm:py-28 px-4 sm:px-8 border-t border-[#0b0b0c]/10">
+      <section id="services" className="py-14 sm:py-28 px-4 sm:px-8 border-t border-[#0b0b0c]/10">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full bg-[#ec008c]" />
@@ -231,7 +232,7 @@ export function App() {
               CORE SERVICES
             </span>
           </div>
-          <h2 className="font-display text-4xl sm:text-6xl uppercase tracking-tight max-w-3xl">
+          <h2 className="font-display text-3xl sm:text-6xl uppercase tracking-tight max-w-3xl">
             THREE DOMAINS. ONE ARCHITECT.
           </h2>
 
@@ -269,14 +270,14 @@ export function App() {
       </section>
 
       {/* ================= 3. PACKAGES (AED 2K / 5K / 10K) ================= */}
-      <section id="packages" className="py-20 sm:py-28 px-4 sm:px-8 bg-[#e9e6de]/60 border-t border-[#0b0b0c]/10">
+      <section id="packages" className="py-14 sm:py-28 px-4 sm:px-8 bg-[#e9e6de]/60 border-t border-[#0b0b0c]/10">
         <div className="max-w-[1320px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
               <span className="font-mono-meta text-xs uppercase tracking-[0.14em] text-[#ec008c] font-semibold">
                 TRANSPARENT PRICING
               </span>
-              <h2 className="font-display text-4xl sm:text-6xl uppercase tracking-tight mt-2">
+              <h2 className="font-display text-3xl sm:text-6xl uppercase tracking-tight mt-2">
                 BUILT PROPERLY. PRICED FAIRLY.
               </h2>
             </div>
@@ -425,13 +426,13 @@ export function App() {
       </section>
 
       {/* ================= 5. CREDENTIALS (12 CERTIFICATIONS) ================= */}
-      <section id="credentials" className="py-20 sm:py-28 px-4 sm:px-8 bg-[#e9e6de]/60 border-t border-[#0b0b0c]/10">
+      <section id="credentials" className="py-14 sm:py-28 px-4 sm:px-8 bg-[#e9e6de]/60 border-t border-[#0b0b0c]/10">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex items-center gap-2 font-mono-meta text-xs uppercase tracking-[0.14em] text-[#ec008c] font-semibold">
             <Award className="w-4 h-4" />
             <span>VERIFIED ACCREDITATIONS ({CERTIFICATIONS.length})</span>
           </div>
-          <h2 className="font-display text-4xl sm:text-6xl uppercase tracking-tight mt-2 mb-10">
+          <h2 className="font-display text-3xl sm:text-6xl uppercase tracking-tight mt-2 mb-8 sm:mb-10">
             CERTIFIED ACROSS CLOUD &amp; NETWORKS.
           </h2>
 
@@ -552,21 +553,21 @@ export function App() {
               <h2 className="font-display text-4xl sm:text-6xl uppercase leading-[0.92]">
                 READY TO START YOUR PROJECT?
               </h2>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
                 <a
                   href={PERSONAL_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#ec008c] text-white text-xs font-bold hover:bg-[#d1007b] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#ec008c] text-white text-xs font-bold hover:bg-[#d1007b] transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>WhatsApp {PERSONAL_INFO.whatsappNumber}</span>
                 </a>
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/25 text-white text-xs font-bold hover:border-[#ec008c] hover:text-[#ec008c] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-white/25 text-white text-xs font-bold hover:border-[#ec008c] hover:text-[#ec008c] transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4 shrink-0" />
                   <span>{PERSONAL_INFO.email}</span>
                 </a>
               </div>
