@@ -90,10 +90,10 @@ ${PERSONAL_INFO.languages.map(l => `• ${l.name}: ${l.level}`).join('\n')}
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto bg-[#FAF8FC]/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-[220] flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto bg-black/50 backdrop-blur-md" onClick={onClose}>
       {/* Modal Card */}
       <div 
-        className="relative w-full max-w-4xl bg-[#FAF8FC] border border-[#E2D8EC] rounded-2xl shadow-[0_0_50px_rgba(143,18,101,0.2)] max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full max-w-4xl bg-[#f5f5f5] border border-black/15 rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Control Bar (Hidden on print) */}
