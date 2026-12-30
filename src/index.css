@@ -47,18 +47,82 @@
   scroll-snap-stop: always;
 }
 
-/* Subtle puppet breathing motion */
-@keyframes puppetFloat {
+/* Per-pose continuous video-like character animations */
+@keyframes heroWalkBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-7px) rotate(-1.2deg) scale(1.012);
+  }
+  50% {
+    transform: translateY(-1px) rotate(0.6deg) scale(1);
+  }
+  75% {
+    transform: translateY(-6px) rotate(1.2deg) scale(1.012);
+  }
+}
+
+@keyframes deskWorkBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.5deg);
+  }
+}
+
+@keyframes coffeeBreath {
   0%, 100% {
     transform: translateY(0px) scale(1);
   }
   50% {
-    transform: translateY(-6px) scale(1.008);
+    transform: translateY(-5px) scale(1.015);
   }
 }
 
-.animate-puppet {
-  animation: puppetFloat 5.5s ease-in-out infinite;
+@keyframes bikePedal {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(-0.6deg);
+  }
+  25% {
+    transform: translateY(-5px) translateX(3px) rotate(0.7deg);
+  }
+  50% {
+    transform: translateY(-1px) translateX(5px) rotate(0.2deg);
+  }
+  75% {
+    transform: translateY(-5px) translateX(2px) rotate(-0.4deg);
+  }
+}
+
+@keyframes coolCallGroove {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.4deg) scale(1.018);
+  }
+}
+
+.puppet-idle-home {
+  animation: heroWalkBob 3.4s ease-in-out infinite;
+}
+
+.puppet-idle-works {
+  animation: deskWorkBob 3.8s ease-in-out infinite;
+}
+
+.puppet-idle-timeline {
+  animation: coffeeBreath 4.2s ease-in-out infinite;
+}
+
+.puppet-idle-about {
+  animation: bikePedal 2.4s ease-in-out infinite;
+}
+
+.puppet-idle-contact {
+  animation: coolCallGroove 3.2s ease-in-out infinite;
 }
 
 /* Torn parchment paper edge */

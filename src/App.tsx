@@ -42,6 +42,7 @@ const CATEGORY_ORDER = [
 export function App() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState<SectionId>('home');
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({
     'Enterprise & IT': true,
     'E-Commerce': false,
@@ -79,7 +80,19 @@ export function App() {
     );
 
     sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+
+    const handleScroll = () => {
+      const maxScroll = Math.max(1, root.scrollHeight - root.clientHeight);
+      const ratio = Math.min(1, Math.max(0, root.scrollTop / maxScroll));
+      setScrollProgress(ratio * 4);
+    };
+
+    handleScroll();
+    root.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      root.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const scrollToSection = (id: SectionId) => {
@@ -146,7 +159,7 @@ export function App() {
   return (
     <div className="relative bg-[#f5f5f5] text-[#1c1c1c] min-h-screen overflow-hidden">
       {/* Fixed Left / Bottom Crossfading 3D Character Stage */}
-      <PuppetStage activeSection={activeSection} />
+      <PuppetStage activeSection={activeSection} scrollProgress={scrollProgress} />
 
       {/* Top-Right Menu + Right Progress Dots */}
       <NavOverlay
